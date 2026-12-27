@@ -1,0 +1,31 @@
+name: Update submodules
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-submodules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Update submodules to latest commits
+        run: git submodule update --remote --init --recursive
+
+      - name: Open or update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update submodules"
+          branch: automation/update-submodules
+          delete-branch: true
+          title: "chore: update submodules"
+          body: |
+            Updates submodule references to their latest commits.
+            Review the changes before merging.

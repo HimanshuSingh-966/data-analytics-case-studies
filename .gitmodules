@@ -1,0 +1,6 @@
+[submodule "Airlines_Delay_CaseStudy"]
+	path = Airlines_Delay_CaseStudy
+	url = https://github.com/HimanshuSingh-966/Airlines_Delay_CaseStudy.git
+[submodule "diabetic-patient-readmission-analysis"]
+	path = diabetic-patient-readmission-analysis
+	url = https://github.com/HimanshuSingh-966/diabetic-patient-readmission-analysis.git
